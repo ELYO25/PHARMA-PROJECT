@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="50%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="pillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background rounded squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+
+  <!-- Subtle glow inner contour -->
+  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="6" />
+
+  <!-- Main Medical Pill & Cross Graphic with Shadow -->
+  <g filter="url(#shadow)" transform="translate(256, 256) rotate(-45) translate(-120, -60)">
+    <!-- Pill Capsule Body: Left Half (White) -->
+    <path d="M 60 0 C 26.86 0 0 26.86 0 60 C 0 93.14 26.86 120 60 120 L 120 120 L 120 0 Z" fill="#ffffff" />
+    
+    <!-- Pill Capsule Body: Right Half (Emerald Green) -->
+    <path d="M 120 0 L 180 0 C 213.14 0 240 26.86 240 60 C 240 93.14 213.14 120 180 120 L 120 120 Z" fill="url(#pillGrad)" />
+
+    <!-- Capsule center divider line -->
+    <line x1="120" y1="0" x2="120" y2="120" stroke="#047857" stroke-width="4" stroke-opacity="0.3" />
+
+    <!-- Medical Plus Symbol inside Left Half -->
+    <path d="M 60 38 L 60 82 M 38 60 L 82 60" stroke="#0d9488" stroke-width="9" stroke-linecap="round" />
+
+    <!-- Caduceus / Sparkle shine inside Right Half -->
+    <circle cx="170" cy="50" r="10" fill="#ffffff" fill-opacity="0.7" />
+    <circle cx="190" cy="70" r="5" fill="#ffffff" fill-opacity="0.5" />
+  </g>
+
+  <!-- Small Offline / Sync Badge at Bottom Corner -->
+  <circle cx="410" cy="410" r="44" fill="#047857" stroke="#ffffff" stroke-width="6" />
+  <path d="M 396 410 L 406 420 L 426 400" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

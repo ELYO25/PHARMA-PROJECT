@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Drug": {
+      "title": "Drug",
+      "description": "A pharmaceutical molecule with its properties and interactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "classes": { "type": "array", "items": { "type": "string" } },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cypName": { "type": "string" },
+              "role": { "type": "string" },
+              "strength": { "type": "string" },
+              "hasActiveMetabolite": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "classes"]
+    },
+    "InteractionRule": {
+      "title": "InteractionRule",
+      "description": "An ANSM-based interaction rule between drugs or classes.",
+      "type": "object",
+      "properties": {
+        "targetA": { "type": "string" },
+        "targetB": { "type": "string" },
+        "level": { "type": "string" },
+        "mechanism": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["targetA", "targetB", "level", "mechanism", "recommendation"]
+    }
+  },
+  "firestore": {
+    "drugs": {
+      "schema": "Drug",
+      "description": "List of available drugs."
+    },
+    "rules": {
+      "schema": "InteractionRule",
+      "description": "ANSM interaction rules."
+    }
+  }
+}

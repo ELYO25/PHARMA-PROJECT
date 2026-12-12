@@ -1,0 +1,6 @@
+{
+  "name": "Médicaments FR - Recherche & Génériques",
+  "description": "Recherche de médicaments, identification des génériques, RCP interactifs et registre officiel des médicaments enregistrés à Madagascar (AMM).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

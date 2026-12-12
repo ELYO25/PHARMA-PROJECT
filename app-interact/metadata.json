@@ -1,0 +1,6 @@
+{
+  "name": "Expertise Pharmaceutique",
+  "description": "Analyseur expert des interactions médicamenteuses cliniques (ANSM/HUG) et assistance IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
