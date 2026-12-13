@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "public": false,
   "framework": "vite",
   "buildCommand": "npx vite build",
   "outputDirectory": "dist",
