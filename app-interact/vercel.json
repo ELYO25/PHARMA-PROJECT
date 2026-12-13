@@ -1,8 +1,11 @@
 {
   "version": 2,
   "public": false,
+  "framework": "vite",
+  "buildCommand": "npx vite build",
+  "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/server.ts" },
+    { "source": "/api/:path*", "destination": "https://pharma-project-3f97.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "trailingSlash": false
