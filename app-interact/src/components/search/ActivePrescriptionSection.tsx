@@ -4,9 +4,7 @@ import {
   AlertTriangle,
   Copy,
   Download,
-  RefreshCw,
   ShieldCheck,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { ConstraintLevel, Drug, InteractionResult, Severity } from '../../types';
@@ -16,13 +14,10 @@ interface ActivePrescriptionSectionProps {
   prescription: Drug[];
   interactions: InteractionResult[];
   activeRedundancies: [string, string[]][];
-  aiInteractions: InteractionResult[];
-  isAnalyzingAI: boolean;
   highlightPrescription: boolean;
   onRemoveDrug: (drugId: string) => void;
   onClearPrescription: () => void;
   onLoadExample: () => void;
-  onRunAIAnalysis: () => void;
   onCopyReport: () => void;
   onDownloadReport: () => void;
 }
@@ -31,13 +26,10 @@ export function ActivePrescriptionSection({
   prescription,
   interactions,
   activeRedundancies,
-  aiInteractions,
-  isAnalyzingAI,
   highlightPrescription,
   onRemoveDrug,
   onClearPrescription,
   onLoadExample,
-  onRunAIAnalysis,
   onCopyReport,
   onDownloadReport,
 }: ActivePrescriptionSectionProps) {
@@ -152,19 +144,6 @@ export function ActivePrescriptionSection({
 
           {/* Quick action triggers */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-            <button
-              onClick={onRunAIAnalysis}
-              disabled={isAnalyzingAI || prescription.length < 2}
-              className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white px-4 py-2.5 rounded-xl hover:bg-blue-700 transition-all disabled:opacity-40 shadow-sm shadow-blue-600/20 active:scale-95"
-            >
-              {isAnalyzingAI ? (
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Sparkles className="w-3.5 h-3.5" />
-              )}
-              Analyse IA Approfondie
-            </button>
-
             <div className="flex items-center gap-2">
               <button
                 onClick={onCopyReport}
@@ -254,31 +233,6 @@ export function ActivePrescriptionSection({
             </div>
           ) : null}
 
-          {/* AI Extra Interactions if generated */}
-          {aiInteractions.length > 0 && (
-            <div className="space-y-3 pt-2">
-              <h5 className="text-[10px] font-black uppercase tracking-widest text-blue-600 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> Complément IA
-              </h5>
-              {aiInteractions.map((inter, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 bg-blue-50/80 border border-blue-200 rounded-2xl text-xs space-y-1"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="font-black text-blue-900 uppercase text-[9px]">
-                      {inter.type}
-                    </span>
-                    <span className="font-black text-red-600 uppercase text-[9px]">
-                      {inter.severity}
-                    </span>
-                  </div>
-                  <p className="font-bold text-slate-800">{inter.mechanism}</p>
-                  <p className="text-slate-600 bg-white p-2 rounded-lg">{inter.recommendation}</p>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </section>

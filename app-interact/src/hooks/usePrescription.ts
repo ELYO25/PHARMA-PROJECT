@@ -1,7 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Drug, InteractionResult } from '../types';
+import { Drug } from '../types';
 import { analyzeInteractions } from '../services/cypEngine';
-import { analyzeInteractionsWithAI } from '../services/geminiService';
 import {
   applyRenalClearanceInteractions,
   buildPrescriptionReportText,
@@ -17,12 +16,9 @@ export interface ToastNotification {
 export function usePrescription(
   drugs: Drug[],
   rules: any[],
-  cgClearance: number | null,
-  isOnline: boolean
+  cgClearance: number | null
 ) {
   const [prescription, setPrescription] = useState<Drug[]>([]);
-  const [aiInteractions, setAiInteractions] = useState<InteractionResult[]>([]);
-  const [isAnalyzingAI, setIsAnalyzingAI] = useState(false);
   const [addedToast, setAddedToast] = useState<ToastNotification | null>(null);
   const [highlightPrescription, setHighlightPrescription] = useState(false);
 
@@ -93,28 +89,6 @@ export function usePrescription(
     }
   }, [drugs]);
 
-  const handleAIAnalysis = useCallback(async () => {
-    if (prescription.length < 2) return;
-    if (!isOnline) {
-      alert("L'analyse approfondie IA nécessite une connexion internet.");
-      return;
-    }
-    setIsAnalyzingAI(true);
-    try {
-      const results = await analyzeInteractionsWithAI(prescription);
-      if (results && results.length > 0) {
-        setAiInteractions(results);
-      } else {
-        alert("L'analyse IA n'a détecté aucune interaction supplémentaire notable.");
-      }
-    } catch (err: any) {
-      console.error('AI Analysis error:', err);
-      alert(`Erreur lors de l'analyse IA : ${err.message || 'Problème technique'}`);
-    } finally {
-      setIsAnalyzingAI(false);
-    }
-  }, [prescription, isOnline]);
-
   const handleCopyReport = useCallback(() => {
     if (prescription.length === 0) return;
     const reportText = buildPrescriptionReportText(
@@ -150,8 +124,6 @@ export function usePrescription(
     setPrescription,
     interactions,
     activeRedundancies,
-    aiInteractions,
-    isAnalyzingAI,
     addedToast,
     setAddedToast,
     highlightPrescription,
@@ -159,7 +131,6 @@ export function usePrescription(
     removeFromPrescription,
     clearPrescription,
     loadExamplePrescription,
-    handleAIAnalysis,
     handleCopyReport,
     handleDownloadReport,
   };

@@ -1,15 +1,83 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Reuse the existing accent utilities without changing clinical alert colors. */
+  --color-blue-50: #effaf5;
+  --color-blue-100: #d9f2e5;
+  --color-blue-200: #b2e3cc;
+  --color-blue-300: #7dceb0;
+  --color-blue-400: #3eaa83;
+  --color-blue-500: #07805b;
+  --color-blue-600: #047857;
+  --color-blue-700: #065f46;
+  --color-blue-800: #07513d;
+  --color-blue-900: #064534;
+  --color-blue-950: #022c22;
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --app-background: linear-gradient(135deg, #f8fcfa 0%, #eaf2ee 100%);
+    --app-text: #0f172a;
+    --app-focus: #047857;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --app-background: linear-gradient(135deg, #0b1412 0%, #101c20 100%);
+    --app-text: #e2e8f0;
+    --app-focus: #6ee7b7;
+
+    /* Only light surface tokens change; dark buttons and scrims stay dark. */
+    --color-slate-50: #182327;
+    --color-slate-100: #1e2c31;
+    --color-slate-200: #33464e;
+    --color-slate-300: #4b626c;
+    --color-blue-50: #102e25;
+    --color-blue-100: #163d30;
+    --color-blue-200: #28614d;
+    --color-indigo-50: #102e25;
+    --color-indigo-100: #163d30;
+    --color-indigo-200: #28614d;
+    --color-red-50: #351c23;
+    --color-red-100: #45242d;
+    --color-red-200: #783b47;
+    --color-orange-50: #342319;
+    --color-orange-100: #452e20;
+    --color-orange-200: #795134;
+    --color-amber-50: #302817;
+    --color-amber-100: #41351d;
+    --color-amber-200: #736039;
+    --color-emerald-50: #122e27;
+    --color-emerald-100: #1b3c32;
+    --color-emerald-200: #32614f;
+    --color-green-100: #1b3c29;
+    --color-green-200: #326145;
+    --color-purple-100: #30233e;
+  }
+
   html, body, #root {
     @apply h-full w-full overflow-hidden;
-    background: linear-gradient(135deg, #f8faff 0%, #e8eef4 100%);
+    background: var(--app-background);
+    color: var(--app-text);
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
     user-select: none;
@@ -37,6 +105,103 @@
   .safe-mb {
     margin-bottom: env(safe-area-inset-bottom);
   }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+
+  input, textarea {
+    caret-color: var(--app-focus);
+  }
+}
+
+/* Keep these in the utility layer so hover/focus variants can still win. */
+@layer utilities {
+  :where(html.dark) .bg-white { background-color: #182327; }
+  :where(html.dark) .bg-white\/95 { background-color: rgb(24 35 39 / 95%); }
+  :where(html.dark) .bg-white\/90 { background-color: rgb(24 35 39 / 90%); }
+  :where(html.dark) .bg-white\/80 { background-color: rgb(24 35 39 / 80%); }
+  :where(html.dark) .bg-white\/70 { background-color: rgb(24 35 39 / 70%); }
+  :where(html.dark) .bg-white\/60 { background-color: rgb(24 35 39 / 60%); }
+  :where(html.dark) .bg-white\/50 { background-color: rgb(24 35 39 / 50%); }
+  :where(html.dark) .bg-white\/40 { background-color: rgb(24 35 39 / 40%); }
+  :where(html.dark) .focus\:bg-white:focus { background-color: #1e2c31; }
+  :where(html.dark) .bg-\[\#f8fafc\] { background-color: #182327; }
+  :where(html.dark) .bg-\[\#f1f5f9\] { background-color: #1e2c31; }
+
+  :where(html.dark) :is(.text-slate-100, .text-slate-200, .text-slate-300) {
+    color: #e2e8f0;
+  }
+  :where(html.dark) :is(.text-slate-400, .text-slate-500) {
+    color: #a7b9c3;
+  }
+  :where(html.dark) :is(.text-slate-600, .text-slate-700) {
+    color: #cbd5e1;
+  }
+  :where(html.dark) :is(.text-slate-800, .text-slate-900, .text-slate-950) {
+    color: #f1f5f9;
+  }
+  :where(html.dark) :is(.placeholder-slate-400, .placeholder\:text-slate-400)::placeholder {
+    color: #a7b9c3;
+    opacity: 1;
+  }
+
+  :where(html.dark) :is(
+    .text-blue-400, .text-blue-500, .text-blue-600, .text-blue-700,
+    .text-blue-800, .text-blue-900, .text-blue-950, .text-blue-800\/70,
+    .text-indigo-200, .text-indigo-400, .text-indigo-500,
+    .text-indigo-600, .text-indigo-700, .text-indigo-900,
+    .group-focus-within\:text-blue-500:where(.group:focus-within *),
+    .group-focus-within\:text-blue-600:where(.group:focus-within *),
+    .group-hover\:text-blue-400:where(.group:hover *),
+    .group-hover\:text-blue-500:where(.group:hover *),
+    .group-hover\:text-blue-600:where(.group:hover *),
+    .hover\:text-blue-600:hover
+  ) { color: #8fe2bc; }
+
+  :where(html.dark) :is(
+    .hover\:text-slate-600:hover, .hover\:text-slate-700:hover,
+    .hover\:text-slate-800:hover
+  ) { color: #e2e8f0; }
+
+  :where(html.dark) :is(
+    .text-red-600, .text-red-700, .text-red-800, .text-red-900,
+    .text-red-950, .text-red-955, .text-red-700\/80, .text-red-800\/70
+  ) { color: #fda4af; }
+  :where(html.dark) :is(
+    .text-orange-500, .text-orange-600, .text-orange-850, .text-orange-950
+  ) { color: #fdba74; }
+  :where(html.dark) :is(.text-amber-600, .text-amber-800, .text-amber-900) {
+    color: #fcd34d;
+  }
+  :where(html.dark) :is(.text-emerald-600, .text-emerald-800, .text-green-800) {
+    color: #6ee7b7;
+  }
+  :where(html.dark) .text-purple-700 { color: #d8b4fe; }
+
+  /* Precaution badges retain dark ink on their deliberately bright surface. */
+  :where(html.dark) .bg-amber-400.text-slate-900 { color: #0f172a; }
+}
+
+@layer components {
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-blue-200);
+    border-radius: 0.875rem;
+    background: var(--color-blue-50);
+    color: #065f46;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover { background: var(--color-blue-100); }
+  :where(html.dark) .theme-toggle { color: #8fe2bc; }
 }
 
 /* Hide scrollbars for clean app feel */
