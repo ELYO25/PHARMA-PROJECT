@@ -200,7 +200,14 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 scroll-container">
         <main className="max-w-5xl mx-auto p-4 sm:p-6 pb-40 sm:pb-44">
-          <div className="flex justify-end mb-4">
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <img
+              src="/logo-192.png"
+              alt="Logo Expertise Pharmaceutique"
+              width={48}
+              height={48}
+              className="w-12 h-12 rounded-xl"
+            />
             <ThemeToggle />
           </div>
           <AnimatePresence mode="wait">
