@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
-import { Activity, Check, ChevronRight, Database, Plus, Sparkles, X } from 'lucide-react';
+import { Activity, Check, ChevronRight, Database, Plus, X } from 'lucide-react';
 import { Drug, Role } from '../../types';
 import { findDrugsMatchingClass, isDrugInPrescription } from '../../utils/clinicalUtils';
 
@@ -8,8 +8,6 @@ interface SelectedDrugCardProps {
   selectedDrug: Drug;
   drugs: Drug[];
   prescription: Drug[];
-  isAiDiscovering: boolean;
-  onDiscoverWithAi: (drugName: string) => void;
   onSelectDrug: (drug: Drug) => void;
   onAddToPrescription: (drug: Drug) => void;
   onScrollToPrescription: () => void;
@@ -20,8 +18,6 @@ export function SelectedDrugCard({
   selectedDrug,
   drugs,
   prescription,
-  isAiDiscovering,
-  onDiscoverWithAi,
   onSelectDrug,
   onAddToPrescription,
   onScrollToPrescription,
@@ -55,18 +51,6 @@ export function SelectedDrugCard({
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          <button
-            onClick={() => onDiscoverWithAi(selectedDrug.name)}
-            disabled={isAiDiscovering}
-            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 active:scale-95 disabled:opacity-50"
-            title="Réanalyser le profil métabolique avec l'IA Gemini"
-          >
-            <Sparkles
-              className={`w-3.5 h-3.5 text-indigo-600 ${isAiDiscovering ? 'animate-spin' : ''}`}
-            />
-            <span>{isAiDiscovering ? 'Analyse...' : 'Découvrir IA'}</span>
-          </button>
-
           {prescription.length > 0 && (
             <button
               onClick={onScrollToPrescription}

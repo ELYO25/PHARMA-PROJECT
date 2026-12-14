@@ -2,8 +2,6 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
-import { CytoType, Drug, Role, Strength } from './types';
-import { discoverDrugProfile } from './services/geminiService';
 import { computeCockcroftGault } from './utils/clinicalUtils';
 import { useDrugDatabase } from './hooks/useDrugDatabase';
 import { usePrescription } from './hooks/usePrescription';
@@ -19,7 +17,7 @@ import { CategoryExplorer } from './components/search/CategoryExplorer';
 import { InteractionsTab } from './components/interactions/InteractionsTab';
 import { GlossaryTab } from './components/glossary/GlossaryTab';
 import { ToolsTab } from './components/tools/ToolsTab';
-import { AiAssistantModal } from './components/modals/AiAssistantModal';
+import { ThemeToggle } from './components/layout/ThemeToggle';
 import { AppModals, AppUpdateItem } from './components/modals/AppModals';
 
 const APP_UPDATES: AppUpdateItem[] = [
@@ -57,8 +55,6 @@ export default function App() {
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const [showUpdates, setShowUpdates] = useState(false);
-  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
-  const [isAiDiscovering, setIsAiDiscovering] = useState(false);
 
   // Favorites persisted locally
   const [favorites, setFavorites] = useState<string[]>(() =>
@@ -84,8 +80,6 @@ export default function App() {
     prescription,
     interactions,
     activeRedundancies,
-    aiInteractions,
-    isAnalyzingAI,
     addedToast,
     setAddedToast,
     highlightPrescription,
@@ -93,10 +87,9 @@ export default function App() {
     removeFromPrescription,
     clearPrescription,
     loadExamplePrescription,
-    handleAIAnalysis,
     handleCopyReport,
     handleDownloadReport,
-  } = usePrescription(drugs, rules, cgClearance, isOnline);
+  } = usePrescription(drugs, rules, cgClearance);
 
   const {
     searchQuery,
@@ -145,9 +138,7 @@ export default function App() {
 
     const registerBackButton = async () => {
       backButtonListener = await CapApp.addListener('backButton', () => {
-        if (isAiChatOpen) {
-          setIsAiChatOpen(false);
-        } else if (isAdminPanelOpen) {
+        if (isAdminPanelOpen) {
           setIsAdminPanelOpen(false);
         } else if (selectedDrug) {
           setSelectedDrug(null);
@@ -172,7 +163,6 @@ export default function App() {
     };
   }, [
     isNative,
-    isAiChatOpen,
     isAdminPanelOpen,
     selectedDrug,
     showUpdates,
@@ -197,45 +187,6 @@ export default function App() {
     [setSelectedDrug, setSearchQuery]
   );
 
-  const handleDiscoverDrugWithAi = useCallback(
-    async (drugName: string) => {
-      if (!drugName || isAiDiscovering) return;
-      setIsAiDiscovering(true);
-      try {
-        const discovered = await discoverDrugProfile(drugName);
-        if (discovered && discovered.name) {
-          const fullDrug: Drug = {
-            id: discovered.id || drugName.toLowerCase().replace(/\s+/g, '_'),
-            name: discovered.name,
-            classes: discovered.classes || ['Classe IA'],
-            interactions: (discovered.interactions || []).map((i: any) => ({
-              cypName: i.cypName as CytoType,
-              role: i.role as Role,
-              strength: i.strength as Strength,
-              hasActiveMetabolite: i.hasActiveMetabolite,
-            })),
-          };
-          setSelectedDrug(fullDrug);
-          setDrugs((prev) => {
-            if (prev.some((d) => d.name.toLowerCase() === fullDrug.name.toLowerCase())) {
-              return prev;
-            }
-            return [...prev, fullDrug];
-          });
-        }
-      } catch (err: any) {
-        alert(
-          `Erreur d'analyse IA pour "${drugName}" : ${
-            err.message || 'Impossible de charger la molécule'
-          }`
-        );
-      } finally {
-        setIsAiDiscovering(false);
-      }
-    },
-    [isAiDiscovering, setSelectedDrug, setDrugs]
-  );
-
   return (
     <div className="h-full flex flex-col bg-transparent font-sans text-slate-800 transition-colors duration-300 relative overflow-hidden">
       <AddedToast
@@ -249,6 +200,9 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 scroll-container">
         <main className="max-w-5xl mx-auto p-4 sm:p-6 pb-40 sm:pb-44">
+          <div className="flex justify-end mb-4">
+            <ThemeToggle />
+          </div>
           <AnimatePresence mode="wait">
             {activeTab === 'search' ? (
               <motion.div
@@ -288,8 +242,6 @@ export default function App() {
                     selectedDrug={selectedDrug}
                     drugs={drugs}
                     prescription={prescription}
-                    isAiDiscovering={isAiDiscovering}
-                    onDiscoverWithAi={handleDiscoverDrugWithAi}
                     onSelectDrug={setSelectedDrug}
                     onAddToPrescription={addToPrescription}
                     onScrollToPrescription={() => scrollToPrescription(false)}
@@ -301,13 +253,10 @@ export default function App() {
                   prescription={prescription}
                   interactions={interactions}
                   activeRedundancies={activeRedundancies}
-                  aiInteractions={aiInteractions}
-                  isAnalyzingAI={isAnalyzingAI}
                   highlightPrescription={highlightPrescription}
                   onRemoveDrug={removeFromPrescription}
                   onClearPrescription={clearPrescription}
                   onLoadExample={loadExamplePrescription}
-                  onRunAIAnalysis={handleAIAnalysis}
                   onCopyReport={handleCopyReport}
                   onDownloadReport={handleDownloadReport}
                 />
@@ -374,13 +323,6 @@ export default function App() {
           </div>
         </footer>
       </div>
-
-      <AiAssistantModal
-        isOpen={isAiChatOpen}
-        onOpen={() => setIsAiChatOpen(true)}
-        onClose={() => setIsAiChatOpen(false)}
-        prescription={prescription}
-      />
 
       <BottomNav
         activeTab={activeTab}
