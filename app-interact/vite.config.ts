@@ -16,7 +16,7 @@ export default defineConfig(({mode}) => {
           enabled: true
         },
         manifestFilename: 'manifest.json',
-        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+        includeAssets: ['logo-192.png', 'logo-512.png', 'apple-touch-icon.png'],
         manifest: {
           id: 'com.interactions.app',
           name: 'Expert Interactions',
@@ -51,22 +51,16 @@ export default defineConfig(({mode}) => {
           ],
           icons: [
             {
-              src: 'https://img.icons8.com/ios-filled/512/2563eb/medical-shield.png',
+              src: '/logo-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: 'https://img.icons8.com/ios-filled/512/2563eb/medical-shield.png',
+              src: '/logo-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any'
-            },
-            {
-              src: 'https://img.icons8.com/ios-filled/512/2563eb/medical-shield.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable'
             }
           ]
         },
