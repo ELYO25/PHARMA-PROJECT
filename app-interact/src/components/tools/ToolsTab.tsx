@@ -87,7 +87,7 @@ export function ToolsTab({
       className="space-y-8 animate-in fade-in duration-300"
     >
       {/* Header Title */}
-      <div className="bg-slate-50/60 backdrop-blur-md rounded-[2.5rem] p-6 sm:p-8 text-center relative overflow-hidden border border-slate-200/50 shadow-sm">
+      <div className="page-reveal bg-slate-50/60 backdrop-blur-md rounded-[2.5rem] p-6 sm:p-8 text-center relative overflow-hidden border border-slate-200/50 shadow-sm">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(99,102,241,0.08),transparent_70%)] pointer-events-none" />
         <div className="relative z-10 max-w-xl mx-auto">
           <span className="bg-indigo-50 text-indigo-600 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-100">
@@ -102,7 +102,7 @@ export function ToolsTab({
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto pb-12">
+      <div className="page-reveal page-reveal-delayed max-w-2xl mx-auto pb-12">
         {/* Renal Clearance Card */}
         <div className="bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-slate-200/40 shadow-sm space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-50 pb-4">
@@ -161,7 +161,7 @@ export function ToolsTab({
               <div className="flex bg-slate-100 rounded-xl p-0.5">
                 <button
                   onClick={() => onGenderChange('male')}
-                  className={`flex-1 py-2 text-[10px] font-black uppercase rounded-lg transition-colors ${
+                  className={`flex-1 py-2 text-[10px] font-black uppercase rounded-lg transition-all duration-200 ${
                     cgGender === 'male' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'
                   }`}
                 >
@@ -169,7 +169,7 @@ export function ToolsTab({
                 </button>
                 <button
                   onClick={() => onGenderChange('female')}
-                  className={`flex-1 py-2 text-[10px] font-black uppercase rounded-lg transition-colors ${
+                  className={`flex-1 py-2 text-[10px] font-black uppercase rounded-lg transition-all duration-200 ${
                     cgGender === 'female' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'
                   }`}
                 >
@@ -181,7 +181,7 @@ export function ToolsTab({
 
           {/* Result Panel */}
           {cgClearance !== null && (
-            <div className="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100/50 text-center space-y-2">
+            <div className="page-reveal p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100/50 text-center space-y-2">
               <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">
                 Clairance Estimée (ClCr)
               </p>

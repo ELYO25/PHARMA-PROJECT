@@ -204,6 +204,27 @@
   :where(html.dark) .theme-toggle { color: #8fe2bc; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .page-reveal {
+    animation: page-reveal 360ms ease-out backwards;
+  }
+
+  .page-reveal-delayed {
+    animation-delay: 80ms;
+  }
+
+  @media (hover: hover) {
+    .interactive-card:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  @keyframes page-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
 /* Hide scrollbars for clean app feel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
