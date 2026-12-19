@@ -318,7 +318,7 @@ export default function App() {
           updates={APP_UPDATES}
         />
 
-        <footer className="bg-white border-t border-slate-100 py-10 px-4 mb-24">
+        <footer className="glass-panel bg-white border-t border-slate-100 py-10 px-4 mb-24">
           <div className="max-w-5xl mx-auto flex flex-col items-center text-center space-y-4">
             <p className="text-[10px] text-slate-400 max-w-lg leading-relaxed uppercase tracking-wider font-semibold">
               Aide à la prescription basée sur ANSM & HUG. L'expertise clinique humaine prévaut sur

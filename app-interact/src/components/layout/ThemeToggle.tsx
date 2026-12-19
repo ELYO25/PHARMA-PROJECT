@@ -63,7 +63,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="theme-toggle glass-card"
       onClick={toggleTheme}
       aria-label={label}
       aria-pressed={theme === 'dark'}

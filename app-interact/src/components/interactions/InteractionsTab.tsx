@@ -82,7 +82,7 @@ export function InteractionsTab({
         variants={{
           visible: { transition: { staggerChildren: 0.1 } },
         }}
-        className="bg-slate-50/60 backdrop-blur-md p-8 rounded-[2rem] border border-slate-200/50 relative overflow-hidden"
+        className="glass-panel bg-slate-50/60 backdrop-blur-md p-8 rounded-[2rem] border border-slate-200/50 relative overflow-hidden"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 relative z-10">
           <motion.div
@@ -187,7 +187,7 @@ export function InteractionsTab({
                     hidden: { opacity: 0, y: 10 },
                     visible: { opacity: 1, y: 0 },
                   }}
-                  className={`bg-slate-50/70 backdrop-blur-md border transition-all overflow-hidden rounded-2xl ${
+                  className={`glass-card bg-slate-50/70 backdrop-blur-md border transition-all overflow-hidden rounded-2xl ${
                     expandedRule === idx
                       ? 'border-blue-200/60 shadow-lg shadow-blue-500/5'
                       : 'border-slate-200/40 hover:bg-slate-100/40'

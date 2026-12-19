@@ -36,7 +36,7 @@ export function ActivePrescriptionSection({
   return (
     <section
       id="ordonnance-active"
-      className={`page-reveal page-reveal-delayed p-6 sm:p-8 rounded-[2.5rem] border transition-all duration-300 ${
+      className={`glass-panel page-reveal page-reveal-delayed p-6 sm:p-8 rounded-[2.5rem] border transition-all duration-300 ${
         highlightPrescription
           ? 'ring-4 ring-emerald-500/40 border-emerald-400 bg-emerald-50/40 shadow-xl shadow-emerald-500/10 scale-[1.01]'
           : 'bg-white/90 backdrop-blur-xl border-slate-200/80 shadow-sm'

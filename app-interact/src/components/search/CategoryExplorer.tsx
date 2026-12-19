@@ -47,7 +47,7 @@ export function CategoryExplorer({ onSelectCategory }: CategoryExplorerProps) {
                 entityType: 'category',
               } as any)
             }
-            className="interactive-card bg-white p-4 rounded-3xl border border-slate-100 shadow-sm hover:border-blue-400 hover:shadow-md transition-all text-left group relative overflow-hidden"
+            className="glass-card interactive-card bg-white p-4 rounded-3xl border border-slate-100 shadow-sm hover:border-blue-400 hover:shadow-md transition-all text-left group relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-12 h-12 bg-blue-50 -mr-6 -mt-6 rounded-full group-hover:scale-150 transition-transform opacity-50" />
             <h5 className="text-[10px] font-black uppercase tracking-widest text-slate-400 group-hover:text-blue-500 mb-1 relative z-10">

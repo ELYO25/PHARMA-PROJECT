@@ -8,7 +8,7 @@ export function GlossaryTab() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="bg-slate-50/60 backdrop-blur-md rounded-[2rem] border border-slate-200/50 p-8 shadow-sm space-y-8 transition-all"
+      className="glass-panel bg-slate-50/60 backdrop-blur-md rounded-[2rem] border border-slate-200/50 p-8 shadow-sm space-y-8 transition-all"
     >
       <div className="flex items-center gap-3 border-b border-slate-50 pb-6">
         <Activity className="w-5 h-5 text-blue-600" />
@@ -17,7 +17,7 @@ export function GlossaryTab() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl border border-slate-200/40 bg-white/40">
+          <div className="glass-card p-5 rounded-2xl border border-slate-200/40 bg-white/40">
             <h4 className="font-bold text-slate-900 mb-2">Substrat</h4>
             <p className="text-slate-600 text-xs font-medium leading-relaxed">
               Molécule métabolisée par une enzyme spécifique.
@@ -37,7 +37,7 @@ export function GlossaryTab() {
               Agent stimulant l'expression enzymatique (risque de sous-dosage).
             </p>
           </div>
-          <div className="p-5 rounded-2xl border border-slate-200/40 bg-white/40">
+          <div className="glass-card p-5 rounded-2xl border border-slate-200/40 bg-white/40">
             <h4 className="font-bold text-slate-900 mb-2">P-glycoprotéine (Pgp)</h4>
             <p className="text-slate-600 text-xs font-medium leading-relaxed">
               Régule l'efflux intestinal des xénobiotiques.
@@ -52,7 +52,7 @@ export function GlossaryTab() {
           Référentiels 
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white/50 p-6 rounded-2xl border border-slate-200/40">
+          <div className="glass-card bg-white/50 p-6 rounded-2xl border border-slate-200/40">
             <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2 text-sm">
               <ShieldCheck className="w-4 h-4 text-green-500" /> ANSM
             </h4>
@@ -60,7 +60,7 @@ export function GlossaryTab() {
               Référence nationale pour les niveaux de contrainte (CI, ASDEC, PE, APEC).
             </p>
           </div>
-          <div className="bg-white/50 p-6 rounded-2xl border border-slate-200/40">
+          <div className="glass-card bg-white/50 p-6 rounded-2xl border border-slate-200/40">
             <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2 text-sm">
               <Activity className="w-4 h-4 text-blue-500" /> HUG
             </h4>

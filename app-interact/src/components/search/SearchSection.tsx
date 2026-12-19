@@ -17,7 +17,7 @@ export function SearchSection({
   drugSuggestions,
 }: SearchSectionProps) {
   return (
-    <section className="page-reveal bg-slate-50/70 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 text-center relative overflow-hidden border border-slate-200/60 shadow-sm transition-all">
+    <section className="glass-panel page-reveal bg-slate-50/70 backdrop-blur-md rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 text-center relative overflow-hidden border border-slate-200/60 shadow-sm transition-all">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(59,130,246,0.08),transparent_70%)] pointer-events-none" />
       <div className="relative z-10 max-w-xl mx-auto">
         <h2 className="text-xl sm:text-3xl font-bold mb-1 sm:mb-2 tracking-tight text-slate-900 leading-tight">

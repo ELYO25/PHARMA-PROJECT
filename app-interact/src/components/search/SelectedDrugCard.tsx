@@ -39,7 +39,7 @@ export function SelectedDrugCard({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden"
+      className="glass-panel bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden"
     >
       <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/50">
         <div>

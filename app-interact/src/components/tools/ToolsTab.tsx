@@ -87,7 +87,7 @@ export function ToolsTab({
       className="space-y-8 animate-in fade-in duration-300"
     >
       {/* Header Title */}
-      <div className="page-reveal bg-slate-50/60 backdrop-blur-md rounded-[2.5rem] p-6 sm:p-8 text-center relative overflow-hidden border border-slate-200/50 shadow-sm">
+      <div className="glass-panel page-reveal bg-slate-50/60 backdrop-blur-md rounded-[2.5rem] p-6 sm:p-8 text-center relative overflow-hidden border border-slate-200/50 shadow-sm">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(99,102,241,0.08),transparent_70%)] pointer-events-none" />
         <div className="relative z-10 max-w-xl mx-auto">
           <span className="bg-indigo-50 text-indigo-600 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-100">
@@ -104,7 +104,7 @@ export function ToolsTab({
 
       <div className="page-reveal page-reveal-delayed max-w-2xl mx-auto pb-12">
         {/* Renal Clearance Card */}
-        <div className="bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-slate-200/40 shadow-sm space-y-6">
+        <div className="glass-panel bg-white/70 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-slate-200/40 shadow-sm space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-50 pb-4">
             <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
               <Activity className="w-5 h-5" />

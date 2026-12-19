@@ -64,7 +64,7 @@ export function BottomNav({
 
       {/* Global Navigation - Floating & Elevated Bottom Bar */}
       <div className="fixed bottom-2 sm:bottom-5 left-2.5 right-2.5 max-w-lg mx-auto z-[60] touch-manipulation">
-        <div className="bg-white/95 backdrop-blur-2xl border border-slate-200/90 rounded-3xl p-1.5 shadow-[0_12px_40px_-5px_rgba(15,23,42,0.18)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+        <div className="glass-nav bg-white/95 backdrop-blur-2xl border border-slate-200/90 rounded-3xl p-1.5 shadow-[0_12px_40px_-5px_rgba(15,23,42,0.18)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
           <nav className="flex items-center justify-between gap-1">
             <button
               onClick={() => onSelectTab('search')}

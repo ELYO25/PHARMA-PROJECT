@@ -117,7 +117,7 @@ export function SearchResults({
                             scale: 1.01,
                             boxShadow: '0 10px 25px -5px rgba(59, 130, 246, 0.1)',
                           }}
-                          className="bg-white border border-slate-100 p-1.5 rounded-2xl flex items-center justify-between hover:border-blue-400 transition-all group shadow-sm shadow-blue-900/[0.03]"
+                          className="glass-card bg-white border border-slate-100 p-1.5 rounded-2xl flex items-center justify-between hover:border-blue-400 transition-all group shadow-sm shadow-blue-900/[0.03]"
                         >
                           <div className="flex items-center gap-2 flex-1">
                             <button
@@ -201,7 +201,7 @@ export function SearchResults({
             ))}
           </motion.div>
         ) : (
-          <div className="text-center py-16 text-slate-500 bg-white rounded-[2.5rem] border border-dashed border-slate-200 shadow-inner">
+          <div className="glass-panel text-center py-16 text-slate-500 bg-white rounded-[2.5rem] border border-dashed border-slate-200 shadow-inner">
             <div className="w-14 h-14 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-3">
               <Search className="w-6 h-6 text-slate-300" />
             </div>
